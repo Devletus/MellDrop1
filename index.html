@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#101110">
+    <meta name="application-name" content="MELLDROP">
+    <meta name="description" content="Open a free gift every day, collect little treasures, and invite friends for bonus drops.">
+    <meta property="og:site_name" content="MELLDROP">
+    <meta property="og:title" content="MELLDROP — The Daily Gift Drop">
+    <meta property="og:description" content="Open a free gift every day, collect little treasures, and invite friends for bonus drops.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="/img/mark.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800;1,900&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+    <script type="module" src="/app.js"></script>
+    <title>MELLDROP — The Daily Gift Drop</title>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <symbol id="gift-icon" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8H8.5A2.5 2.5 0 1 1 11 5.5ZM12 8h3.5A2.5 2.5 0 1 0 13 5.5Z"/></symbol>
+      <symbol id="box-icon" viewBox="0 0 24 24"><path d="m12 3 9 5v8l-9 5-9-5V8l9-5Z M3.5 8 12 13l8.5-5M12 13v8M7.5 5.5l9 5"/></symbol>
+      <symbol id="friends-icon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20v-2a4.5 4.5 0 0 1 4.5-4.5h4a4.5 4.5 0 0 1 4.5 4.5v2M16 5a3.2 3.2 0 0 1 0 6.2M21.5 20v-2a4.5 4.5 0 0 0-3.5-4.4"/></symbol>
+      <symbol id="arrow-icon" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+      <symbol id="timer-icon" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6m4 4 1.5-1.5"/></symbol>
+      <symbol id="spark-icon" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-12h-7l1-8Z"/></symbol>
+      <symbol id="link-icon" viewBox="0 0 24 24"><path d="m10 13 4-4m-5 7-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m0 8a3.5 3.5 0 0 0 5 0l4-4a3.5 3.5 0 0 0-5-5l-1 1"/></symbol>
+      <symbol id="close-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="user-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/></symbol>
+      <symbol id="check-icon" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="grid-icon" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+    </svg>
+
+    <header class="topbar">
+      <div class="topbar-inner shell">
+        <a class="brand" href="#drop" aria-label="MELLDROP home">
+          <span class="brand-mark"><svg class="icon"><use href="#gift-icon"/></svg></span>
+          <span class="brand-word"><span>MELL</span><span>DROP</span></span>
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+          <a href="#drop" data-view="drop" aria-current="page"><svg class="icon"><use href="#gift-icon"/></svg><span>Drop Zone</span></a>
+          <a href="#inventory" data-view="inventory"><svg class="icon"><use href="#box-icon"/></svg><span>Inventory</span></a>
+          <a href="#friends" data-view="friends"><svg class="icon"><use href="#friends-icon"/></svg><span>Friends</span></a>
+        </nav>
+        <div class="profile" title="Player profile">
+          <span class="profile-avatar"><svg class="icon"><use href="#user-icon"/></svg></span>
+          <span id="profile-name">Guest player</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell main" id="main">
+      <div id="view-drop">
+        <section class="drop-stage" aria-labelledby="drop-title">
+          <div class="stage-grid" aria-hidden="true"></div>
+          <div class="drop-copy">
+            <span class="live-tag" id="drop-status"><i></i> <span>DAILY DROP</span></span>
+            <h1 id="drop-title">DAILY<br><em>GIFT DROP<span>.</span></em></h1>
+            <p>Bears, blooms, and little surprises.<br class="wide-only"> Open one free gift every day.</p>
+          </div>
+          <div class="drop-art" aria-hidden="true">
+            <div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div>
+            <span class="art-plus art-plus-one">+</span><span class="art-plus art-plus-two">+</span>
+            <picture class="hero-picture">
+              <source media="(max-width: 560px)" srcset="/.netlify/images?url=/img/hero.webp&amp;w=650&amp;fm=webp">
+              <img src="/.netlify/images?url=/img/hero.webp&amp;w=900&amp;fm=webp" data-alternative="/img/hero.webp" alt="" fetchpriority="high">
+            </picture>
+            <div class="drop-reel" id="drop-reel" aria-hidden="true" hidden>
+              <div class="reel-orbit"></div>
+              <img id="reel-image" src="/img/bear.webp" alt="">
+              <span class="reel-label" id="reel-label">ROLLING DROP</span>
+            </div>
+            <span class="art-id"><span>01</span> / DAILY SERIES</span>
+          </div>
+          <div class="drop-actions">
+            <button class="button button-primary open-button" id="claim-button" type="button" disabled>
+              <svg class="icon"><use href="#gift-icon"/></svg><span id="claim-label">Open free gift</span><svg class="icon button-arrow"><use href="#arrow-icon"/></svg>
+            </button>
+            <div class="reset-line"><svg class="icon"><use href="#timer-icon"/></svg><span>RESETS IN</span> <strong id="countdown">--<b>:</b>--<b>:</b>--</strong></div>
+            <button class="button button-neutral bonus-button" id="bonus-button" type="button" hidden><svg class="icon"><use href="#spark-icon"/></svg><span id="bonus-label">Open bonus drop</span></button>
+            <p class="inline-error" id="drop-error" role="status" hidden></p>
+          </div>
+        </section>
+
+        <section class="possible" aria-labelledby="reward-title">
+          <div class="section-heading">
+            <div><div class="eyebrow"><i></i> THE COLLECTION</div><h2 id="reward-title">POSSIBLE DROPS</h2></div>
+            <span class="section-count">01—03 <span>/</span> COLLECTIBLES</span>
+          </div>
+          <div class="reward-grid" id="reward-grid"></div>
+        </section>
+      </div>
+
+      <section class="subpage" id="view-inventory" aria-labelledby="inventory-title" hidden>
+        <div class="subpage-heading"><div class="eyebrow"><i></i> YOUR COLLECTION</div><h1 id="inventory-title">THE <em>INVENTORY<span>.</span></em></h1><p>Every gift you open ends up here.</p></div>
+        <div class="section-heading subpage-toolbar">
+          <div class="filters" aria-label="Filter inventory" id="inventory-filters">
+            <button type="button" data-filter="all" aria-pressed="true">All items</button><button type="button" data-filter="bear" aria-pressed="false">Bears</button><button type="button" data-filter="rose" aria-pressed="false">Roses</button><button type="button" data-filter="gift" aria-pressed="false">Gifts</button>
+          </div>
+          <span class="section-count" id="inventory-count">0 GIFTS</span>
+        </div>
+        <div class="reward-grid inventory-grid" id="inventory-grid"></div>
+        <div class="empty-panel" id="inventory-empty">
+          <span class="empty-icon"><svg class="icon"><use href="#box-icon"/></svg></span>
+          <h2 id="inventory-empty-title">NO GIFTS YET</h2>
+          <p id="inventory-empty-copy">Open a drop to start your collection.</p>
+          <a href="#drop" class="button button-primary" id="inventory-empty-action">Back to Drop Zone <svg class="icon"><use href="#arrow-icon"/></svg></a>
+        </div>
+      </section>
+
+      <section class="subpage" id="view-friends" aria-labelledby="friends-title" hidden>
+        <div class="subpage-heading"><div class="eyebrow"><i></i> THE REFERRAL CLUB</div><h1 id="friends-title">GOOD THINGS <em>DROP TOGETHER<span>.</span></em></h1><p>Earn a bonus drop when a friend you invite opens their first daily gift.</p></div>
+        <div class="friends-grid">
+          <article class="invite-card">
+            <span class="empty-icon"><svg class="icon"><use href="#friends-icon"/></svg></span>
+            <div class="eyebrow">01 / YOUR INVITE</div><h2>GIVE A FRIEND A DROP</h2>
+            <p id="invite-description">Send your personal invite link to a friend.</p>
+            <div class="invite-control"><input id="invite-link" aria-label="Your invite link" readonly placeholder="Your link appears here"><button type="button" class="button button-primary" id="copy-invite" disabled><svg class="icon"><use href="#link-icon"/></svg> Copy link</button></div>
+            <button type="button" class="text-button" id="share-invite" hidden>Share invite <svg class="icon"><use href="#arrow-icon"/></svg></button>
+          </article>
+          <article class="referral-card"><div class="eyebrow">02 / YOUR STATS</div><dl><div><dt>Friends joined</dt><dd id="joined-count">0</dd></div><div><dt>Invites completed</dt><dd id="qualified-count">0</dd></div><div><dt>Bonus drops available</dt><dd id="bonus-count">0</dd></div></dl><a href="#drop" class="text-button">Go to Drop Zone <svg class="icon"><use href="#arrow-icon"/></svg></a></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="shell footer"><span><span class="footer-brand">MELLDROP</span> <span class="footer-divider">/</span> THE DAILY GIFT CLUB</span><span>NEW DROP AT 00:00 UTC</span></footer>
+
+    <dialog class="reward-dialog" id="reward-dialog" aria-labelledby="reveal-title">
+      <div class="dialog-content" id="reveal-content">
+        <form method="dialog"><button aria-label="Close gift reveal" class="icon-button dialog-close"><svg class="icon"><use href="#close-icon"/></svg></button></form>
+        <div class="eyebrow"><i></i> DROP UNLOCKED</div>
+        <div class="reveal-art" id="reveal-art"></div>
+        <span class="rarity" id="reveal-rarity"></span>
+        <h2 id="reveal-title"></h2><p>Added to your inventory.</p>
+        <a href="#inventory" class="button button-primary" id="reveal-inventory">View inventory <svg class="icon"><use href="#arrow-icon"/></svg></a>
+        <form method="dialog"><button class="text-button">Back to drops</button></form>
+      </div>
+    </dialog>
+    <div class="toast" id="toast" role="status" hidden></div>
+    <noscript><p class="shell">Turn on JavaScript to open gifts and see your collection.</p></noscript>
+  </body>
+</html>
